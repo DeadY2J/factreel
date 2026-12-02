@@ -34,6 +34,34 @@ def test_write_ass(channel_en, tmp_path):
     assert "PlayResX: 1080" in body and "THERE," in body and body.count("Dialogue:") == 3
 
 
+def _style_fields(channel_en, tmp_path, **overrides):
+    channel_en.cfg["subtitles"].update(overrides)
+    p = tmp_path / "s.ass"
+    subtitles.write_ass(channel_en, "Hi there.", [(0, .2, "Hi"), (.3, .5, "there")], p)
+    line = next(l for l in p.read_text(encoding="utf-8").splitlines() if l.startswith("Style:"))
+    return line.split(",")
+
+
+def test_write_ass_default_is_outline_not_box(channel_en, tmp_path):
+    fields = _style_fields(channel_en, tmp_path)
+    assert fields[15] == "1"  # BorderStyle 1 = outline + shadow
+    assert fields[6] == "&H96000000"  # unchanged BackColour
+
+
+def test_write_ass_box_option(channel_en, tmp_path):
+    fields = _style_fields(channel_en, tmp_path, box=True)
+    assert fields[15] == "3"  # BorderStyle 3 = opaque box behind the words
+    # default box_opacity 0.6 -> alpha byte 0x66
+    assert fields[6] == "&H66000000"
+
+
+def test_write_ass_box_opacity(channel_en, tmp_path):
+    fields = _style_fields(channel_en, tmp_path, box=True, box_opacity=0.8)
+    assert fields[15] == "3" and fields[6] == "&H33000000"
+    fields = _style_fields(channel_en, tmp_path, box=True, box_opacity=1.0)
+    assert fields[6] == "&H00000000"
+
+
 def test_estimate_and_align():
     est = estimate_word_times("one two three.", 3.0)
     assert len(est) == 3 and est[-1][1] <= 3.0

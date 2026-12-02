@@ -90,6 +90,8 @@ DEFAULTS: dict[str, Any] = {
         "color": "#FFFFFF",
         "highlight": "#FF3C9A",
         "outline": 7,
+        "box": False,
+        "box_opacity": 0.6,
         "margin_v": 640,
         "max_words": 3,
         "max_chars": 18,
