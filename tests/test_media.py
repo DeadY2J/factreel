@@ -38,28 +38,32 @@ def _style_fields(channel_en, tmp_path, **overrides):
     channel_en.cfg["subtitles"].update(overrides)
     p = tmp_path / "s.ass"
     subtitles.write_ass(channel_en, "Hi there.", [(0, .2, "Hi"), (.3, .5, "there")], p)
-    line = next(l for l in p.read_text(encoding="utf-8").splitlines() if l.startswith("Style:"))
+    line = next(ln for ln in p.read_text(encoding="utf-8").splitlines() if ln.startswith("Style:"))
     return line.split(",")
 
 
 def test_write_ass_default_is_outline_not_box(channel_en, tmp_path):
     fields = _style_fields(channel_en, tmp_path)
     assert fields[15] == "1"  # BorderStyle 1 = outline + shadow
-    assert fields[6] == "&H96000000"  # unchanged BackColour
+    assert fields[5] == "&H00000000" and fields[6] == "&H96000000"  # unchanged colours
+    assert fields[17] == "4"  # unchanged shadow
 
 
 def test_write_ass_box_option(channel_en, tmp_path):
     fields = _style_fields(channel_en, tmp_path, box=True)
     assert fields[15] == "3"  # BorderStyle 3 = opaque box behind the words
-    # default box_opacity 0.6 -> alpha byte 0x66
-    assert fields[6] == "&H66000000"
+    # libass fills the box with OutlineColour; default box_opacity 0.6 -> alpha byte 0x66
+    assert fields[5] == "&H66000000"
+    assert fields[17] == "0"  # no shadow box behind the box
 
 
 def test_write_ass_box_opacity(channel_en, tmp_path):
     fields = _style_fields(channel_en, tmp_path, box=True, box_opacity=0.8)
-    assert fields[15] == "3" and fields[6] == "&H33000000"
+    assert fields[15] == "3" and fields[5] == "&H33000000"
     fields = _style_fields(channel_en, tmp_path, box=True, box_opacity=1.0)
-    assert fields[6] == "&H00000000"
+    assert fields[5] == "&H00000000"
+    fields = _style_fields(channel_en, tmp_path, box=True, box_opacity=5)  # clamped to 1
+    assert fields[5] == "&H00000000"
 
 
 def test_estimate_and_align():

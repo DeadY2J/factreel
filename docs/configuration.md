@@ -134,7 +134,7 @@ last word), `voice_lufs -14`, `music_lufs -27`, `crf 20`.
 `margin_v 640` (pixels from the bottom), `max_words 3`, `max_chars 18`, `uppercase true`.
 
 `box false` (default) draws the usual outline + shadow (`BorderStyle 1`). Set `box true` to draw a
-semi-transparent black box behind the words instead (`BorderStyle 3`, the box colour is `BackColour`);
+semi-transparent black box behind the words instead (`BorderStyle 3`, no shadow);
 `box_opacity 0.6` (default) sets how solid the box is, from `0` (fully transparent) to `1` (solid black).
 `outline` still applies as the box padding when `box` is on.
 
