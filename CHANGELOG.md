@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-12
+
 ### Added
 - `factreel validate [--strict]` checks `facts.json` before generating: load errors exit with code 1; warnings for
   missing sources, facts over 200 characters, topics with fewer than 2 facts, `RUMOR:` mixed with confirmed facts,
