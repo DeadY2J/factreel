@@ -128,6 +128,11 @@ El nivel gratuito tiene un límite de solicitudes diarias; cada video utiliza en
 `enabled true`, `font "Arial Black"`, `size 84`, `color "#FFFFFF"`, `highlight "#FF3C9A"`, `outline 7`,
 `margin_v 640` (píxeles desde la parte inferior), `max_words 3`, `max_chars 18`, `uppercase true`.
 
+`box false` (predeterminado) dibuja el contorno y la sombra habituales (`BorderStyle 1`). Con `box true` se
+dibuja una caja semitransparente detrás de las palabras (`BorderStyle 3`); `box_opacity 0.6`
+(predeterminado) controla su opacidad, de `0` (transparente) a `1` (negro sólido). `outline` sigue
+aplicándose como el relleno de la caja cuando `box` está activado.
+
 Antes de renderizar, las líneas de subtítulos en pantalla se comprueban en busca de errores tipográficos visibles (un número pegado a una S como `6S` en lugar de `6'S`, meses abreviados, símbolos sueltos, palabras repetidas, caracteres rotos). Los problemas se muestran como advertencias y se guardan en el `.json` del video como `subtitle_warnings`; nunca bloquean el video.
 
 ## `[review]`

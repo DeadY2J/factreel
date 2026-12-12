@@ -105,6 +105,17 @@ def write_ass(channel: Channel, text: str, words: list[Word], path: Path) -> lis
     s = channel["subtitles"]
     w, h = int(channel["video"]["width"]), int(channel["video"]["height"])
     primary = "&H00" + ass_color(s["color"])[2:-1]  # style colours are &HAABBGGRR
+    # BorderStyle 1 = outline + shadow (the default); BorderStyle 3 = an opaque
+    # box behind the words, using BackColour for the box. box_opacity is the
+    # box's opacity (0 = fully transparent, 1 = solid black); ASS stores the
+    # inverse as the alpha byte (00 = opaque, FF = transparent).
+    box = bool(s.get("box", False))
+    border_style = 3 if box else 1
+    if box:
+        opacity = min(max(float(s.get("box_opacity", 0.6)), 0.0), 1.0)
+        back = f"&H{round((1 - opacity) * 255):02X}000000"
+    else:
+        back = "&H96000000"
     header = (
         "[Script Info]\nScriptType: v4.00+\n"
         f"PlayResX: {w}\nPlayResY: {h}\nWrapStyle: 0\n\n"
@@ -112,7 +123,7 @@ def write_ass(channel: Channel, text: str, words: list[Word], path: Path) -> lis
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding\n"
-        f"Style: Default,{s['font']},{int(s['size'])},{primary},{primary},&H00000000,&H96000000,-1,0,0,0,100,100,2,0,1,"
+        f"Style: Default,{s['font']},{int(s['size'])},{primary},{primary},&H00000000,{back},-1,0,0,0,100,100,2,0,{border_style},"
         f"{int(s['outline'])},4,2,80,80,{int(s['margin_v'])},1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
