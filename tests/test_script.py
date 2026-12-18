@@ -76,6 +76,14 @@ def test_spanish_months_and_cta(channel_es):
     assert "noviembre" in story["text"] and "Suscríbete" not in story["text"]
 
 
+def test_french_months_and_cta(channel_fr):
+    topic = {"id": "x", "angle": "date", "facts": ["Le lancement est le 19 novembre 2026."]}
+    s = ["Le grand jour arrive le 19 nov. 2026 et il ne reste presque rien.", "Tout le monde parle de cette date marquée.",
+         "Personne ne veut manquer ce moment tant attendu.", "Tu es déjà inscrit ? Abonne-toi à la chaîne."]
+    story = parse_script(channel_fr, answer(s, "La date clé 🚀"), topic, None, set())
+    assert "novembre" in story["text"] and "Abonne-toi" not in story["text"]
+
+
 def test_repeated_ngrams():
     assert repeated_ngrams("one two three four and one two three four") == ["one two three four"]
     assert repeated_ngrams("all different words here today") == []

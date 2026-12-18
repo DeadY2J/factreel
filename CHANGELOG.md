@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- French language pack: `factreel init --lang fr` with French script/verify prompts, month expansion, CTA and rumour guards, and the `fr-FR-HenriNeural` default voice.
+
 ## [0.1.3] - 2026-12-12
 
 ### Added

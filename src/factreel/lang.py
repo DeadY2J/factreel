@@ -1,4 +1,4 @@
-"""Language packs: prompts and small text rules for Spanish and English.
+"""Language packs: prompts and small text rules for Spanish, English and French.
 
 Adding a language = adding one entry to ``LANGS`` (pull requests welcome!).
 """
@@ -44,12 +44,35 @@ Reply with ONLY JSON: {{"ok": true or false, "unsupported": ["quote of the unsup
 VERIFY_PROMPT_ES = """Eres un verificador de datos estricto. Recibes una lista de hechos verificados y un guion de narración. Enumera cada afirmación del guion que NO esté respaldada directamente por los hechos{countdown_note}: datos ampliados, contexto inventado, sujetos equivocados, cifras de más. Enumera también cualquier frase que solo repita una idea ya dicha. La despedida del canal, las llamadas a la acción y las preguntas retóricas están bien.
 Responde SOLO con JSON: {{"ok": true o false, "unsupported": ["cita de la afirmación sin respaldo", ...]}}"""
 
+SCRIPT_PROMPT_FR = """Tu écris des scripts de narration pour "{channel}", une chaîne de courtes vidéos verticales.
+Règles du script :
+- Français parlé et naturel, phrases courtes, rythmées et claires. Entre {min_target} et {max_target} mots au total (limite stricte : jamais plus de {max_words}). Chaque phrase apporte quelque chose de nouveau : ne répète ni ne reformule jamais une idée. Sans remplissage.
+- Utilise UNIQUEMENT les faits que je te donne{countdown_rule}. N'élargis ni n'exagère jamais une information : garde le sujet et les nuances exacts de chaque fait et n'ajoute aucun contexte absent des faits. N'invente jamais de faits, dates, chiffres, noms, lieux, caractéristiques ni citations. Si quelque chose n'est pas dans les faits, ne le dis pas.
+- La première phrase est une accroche puissante. La dernière scène se termine par une courte question au spectateur sur le sujet. Ne dis PAS au revoir et ne demande PAS de s'abonner ni de suivre la chaîne : la phrase de fin de la chaîne est ajoutée automatiquement.
+- Écris les chiffres et les dates exactement comme ils apparaissent dans les faits. N'abrège jamais les mois ni les mots : le script est lu à voix haute.
+- Si un fait commence par "RUMOR:", tu dois dire qu'il n'est pas confirmé (par exemple « selon des rumeurs »). Ne présente jamais une rumeur comme confirmée.
+- Aucune insulte, aucun mensonge pour attirer les clics, aucune fausse fuite.{extra_rules}
+Divise le script en exactement {scenes} scènes consécutives (accroche, faits, conclusion), d'une ou deux phrases courtes chacune. S'il y a beaucoup de faits, choisis les plus intéressants et laisse le reste de côté. Chaque scène a sa narration et un prompt d'image.
+Règles de chaque prompt d'image (toujours en anglais) :
+- Décris une scène originale qui illustre la narration. Cadrage vertical, cinématographique.
+- Ne montre jamais de logos, textes, lettres, interfaces, personnes réelles ni personnages reconnaissables protégés par le droit d'auteur. Aucune arme ni violence.
+- Garde le même style visuel dans tous les prompts.{image_rules}
+Réponds UNIQUEMENT avec un objet JSON, sans markdown :
+{{"title": "titre accrocheur, 55 caractères maximum, se terminant par un emoji approprié", "scenes": [{{"text": "narration de la scène 1", "prompt": "image prompt 1"}}, ...]}}"""
+
+VERIFY_PROMPT_FR = """Tu es un vérificateur de données strict. Tu reçois une liste de faits vérifiés et un script de narration. Énumère chaque affirmation du script qui n'est PAS directement étayée par les faits{countdown_note} : informations élargies, contexte inventé, sujets confondus, chiffres en trop. Énumère aussi toute phrase qui ne fait que répéter une idée déjà dite. La phrase de fin de la chaîne, les appels à l'action et les questions rhétoriques sont acceptables.
+Réponds UNIQUEMENT avec du JSON : {{"ok": true ou false, "unsupported": ["citation de l'affirmation non étayée", ...]}}"""
+
 MONTHS_EN = {"jan": "January", "feb": "February", "mar": "March", "apr": "April", "jun": "June", "jul": "July",
              "aug": "August", "sep": "September", "sept": "September", "oct": "October", "nov": "November",
              "dec": "December"}
 MONTHS_ES = {"ene": "enero", "feb": "febrero", "mar": "marzo", "abr": "abril", "jun": "junio", "jul": "julio",
              "ago": "agosto", "sep": "septiembre", "sept": "septiembre", "oct": "octubre", "nov": "noviembre",
              "dic": "diciembre"}
+MONTHS_FR = {"janv": "janvier", "févr": "février", "fevr": "février", "mars": "mars",
+             "avr": "avril", "mai": "mai", "juin": "juin", "juil": "juillet", "août": "août",
+             "aout": "août", "sept": "septembre", "oct": "octobre", "nov": "novembre",
+             "déc": "décembre", "dec": "décembre"}
 
 LANGS: dict[str, dict] = {
     "en": {
@@ -96,6 +119,34 @@ LANGS: dict[str, dict] = {
         "default_voice": "es-ES-AlvaroNeural",
         "whisper_lang": "es",
     },
+    "fr": {
+        "script_prompt": SCRIPT_PROMPT_FR,
+        "verify_prompt": VERIFY_PROMPT_FR,
+        "months": MONTHS_FR,
+        "month_regex": re.compile(
+            r"\b(?:(?i:(janv|févr|fevr|avr|juil|aout|sept|oct|nov|déc|dec))\.?|(mars|mai|juin|août)\.?)(?=\s+\d)"
+        ),
+        "cta_regex": re.compile(
+            r"\s*[^.!?]*\b(abonne-toi|abonnez-vous|suis-moi|suivez-moi|suis-nous|suivez-nous|"
+            r"t'abonner|vous abonner)\b[^.!?]*[.!?]?", re.I
+        ),
+        "countdown_rule": " plus le nombre de jours restants",
+        "countdown_note": " ou le nombre de jours restants",
+        "countdown_sentence": "Plus que {days} jours avant {event}.",
+        "countdown_hint": ("Jours restants avant {event} : {days}. Tu peux l'utiliser, toujours dans une phrase complète "
+                           "(par exemple 'Plus que {days} jours avant {event}.'), jamais comme un simple '{days} jours.'"),
+        "countdown_past": "{event} a déjà eu lieu ; ne dis pas qu'il reste des jours.",
+        "countdown_line": "⏳ Plus que {days} jours avant {event} ({date}).",
+        "rumor_words": ("selon des rumeurs", "rumeur", "non confirmé", "non confirmée", "à confirmer",
+                        "soi-disant", "prétendument", "selon"),
+        "rewrite": ("Rejeté : {error}. Utilise uniquement les faits vérifiés, entre {min_target} et {max_target} mots au total "
+                    "répartis sur les {scenes} scènes, sans demander d'abonnement et sans répéter aucune idée. Réécris-le "
+                    "en corrigeant cela et réponds uniquement avec le JSON complet."),
+        "user_msg": ("Sujet : {angle}\nFaits vérifiés (les seules choses que tu peux affirmer) :\n{facts}\n\n{countdown}\n\n"
+                     "Titres déjà publiés (utilise un autre angle et un autre titre) :\n{recent}\n\nÉcris le script d'aujourd'hui."),
+        "default_voice": "fr-FR-HenriNeural",
+        "whisper_lang": "fr",
+    },
 }
 
 
@@ -110,7 +161,8 @@ def expand_months(text: str, language: str) -> str:
     months = p["months"]
 
     def repl(m: re.Match) -> str:
-        full = months[m.group(1).lower()]
-        return full.capitalize() if m.group(1)[0].isupper() and language.startswith("en") else full
+        key = next(g for g in m.groups() if g)
+        full = months[key.lower()]
+        return full.capitalize() if key[0].isupper() and language.startswith("en") else full
 
     return p["month_regex"].sub(repl, text)

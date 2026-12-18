@@ -5,7 +5,7 @@ from PIL import Image
 from factreel import metadata, subtitles
 from factreel.images.common import is_black, to_frame, trim_black_bars
 from factreel.images.providers import clean_prompt, gradient
-from factreel.lang import expand_months
+from factreel.lang import LANGS, expand_months
 from factreel.tts.providers import elevenlabs_word_times
 from factreel.tts.timing import align_to_script, estimate_word_times
 
@@ -85,6 +85,30 @@ def test_elevenlabs_alignment():
 def test_months():
     assert expand_months("Out on Nov 19, 2026", "en") == "Out on November 19, 2026"
     assert expand_months("sale el 19 de nov. de 2026", "es") == "sale el 19 de noviembre de 2026"
+
+
+def test_french_pack(channel_fr):
+    assert set(LANGS["fr"]) == set(LANGS["es"])
+    assert LANGS["fr"]["default_voice"] == "fr-FR-HenriNeural"
+    assert LANGS["fr"]["whisper_lang"] == "fr"
+    assert channel_fr.language == "fr"
+    cases = [("janv.", "janvier"), ("févr.", "février"), ("mars", "mars"), ("avr.", "avril"),
+             ("mai", "mai"), ("juin", "juin"), ("juil.", "juillet"), ("août", "août"),
+             ("sept.", "septembre"), ("oct.", "octobre"), ("nov.", "novembre"), ("déc.", "décembre")]
+    for abbr, full in cases:
+        assert expand_months(f"le 19 {abbr} 2026", "fr") == f"le 19 {full} 2026"
+    assert expand_months("le 19 fevr. 2026", "fr") == "le 19 février 2026"
+    assert expand_months("le 19 aout 2026", "fr") == "le 19 août 2026"
+    assert expand_months("le 19 dec. 2026", "fr") == "le 19 décembre 2026"
+    assert expand_months("le 19 JANV. 2026", "fr") == "le 19 janvier 2026"
+    assert expand_months("Mars 2026 est une planète.", "fr") == "Mars 2026 est une planète."
+    assert "selon des rumeurs" in LANGS["fr"]["rumor_words"]
+    assert "rumeur" in LANGS["fr"]["rumor_words"]
+    assert LANGS["fr"]["cta_regex"].search("Abonne-toi pour la suite !")
+    assert LANGS["fr"]["cta_regex"].search("Suis-moi chaque jour.")
+    assert "français" in LANGS["fr"]["script_prompt"].lower()
+    assert "anglais" in LANGS["fr"]["script_prompt"]
+    assert "JSON" in LANGS["fr"]["verify_prompt"]
 
 
 def test_images(channel_en):
