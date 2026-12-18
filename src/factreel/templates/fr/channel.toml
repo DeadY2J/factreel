@@ -1,0 +1,78 @@
+# Configuration de la chaîne FactReel. Ne change que ce dont tu as besoin : tout le reste a une valeur par défaut raisonnable.
+# Les chemins sont relatifs à ce fichier. Les secrets viennent des variables d'environnement (voir .env.example) ; ne mets jamais de clés ici.
+
+[channel]
+name = "Mon Canal Spatial"          # utilisé dans le script ("chaîne de courtes vidéos")
+language = "fr"                      # fr | es | en
+sign_off = "Suis-moi pour un fait spatial chaque jour."
+
+[paths]
+facts = "facts.json"                 # tes faits vérifiés (voir le README)
+queue = "queue.txt"                  # sujets à venir, un par ligne (facultatif)
+music_dir = "music"                  # tes pistes de fond + credits.json
+output_dir = "out"                   # vidéos terminées
+work_dir = ".factreel"               # état et brouillons (créé automatiquement)
+
+[countdown]
+event = ""                           # p. ex. "le lancement d'Artemis"
+date = ""                            # AAAA-MM-JJ
+
+[script]
+scenes = 4
+min_words = 30
+max_words = 56
+fact_check = true                    # deuxième passe d'IA qui rejette ce qui n'est pas dans facts.json
+extra_rules = ""                     # toute autre règle pour le scénariste
+image_rules = "Deep-space and planetary scenery, realistic astronomy art, rich colours."
+
+# Toute API compatible avec OpenAI : NVIDIA NIM (gratuite), OpenRouter, Groq, OpenAI, Ollama (local)...
+[llm]
+base_url = "https://integrate.api.nvidia.com/v1"
+model = "nvidia/nemotron-3-ultra-550b-a55b"
+api_key_env = "NVIDIA_API_KEY"       # nom de la variable d'environnement, jamais la clé
+extra_body = { chat_template_kwargs = { enable_thinking = false } }
+
+[voice]
+chain = ["edge", "elevenlabs", "system"]   # essayées dans l'ordre ; aussi "cloudflare" et "dummy"
+
+[voice.edge]
+voice = "fr-FR-HenriNeural"          # autres : fr-FR-DeniseNeural, fr-CA-AntoineNeural... (edge-tts --list-voices)
+rate = "+6%"
+
+[voice.elevenlabs]
+model = "eleven_multilingual_v2"
+
+[images]
+chain = ["cloudflare", "nvidia", "archive", "gradient"]
+style = ", cinematic lighting, highly detailed, vertical composition, no text, no letters, no logo, no watermark"
+
+[images.gradient]
+palette = ["#05051a", "#3c1aff", "#ff7a3c"]
+
+[subtitles]
+font = "Arial Black"
+highlight = "#FFD23C"
+
+[metadata]
+title_suffix = " #shorts"
+tags = ["espace", "astronomie", "faits spatiaux", "planètes", "science", "univers"]
+hashtags_fixed = ["#shorts", "#espace"]
+hashtags_rotating = ["#astronomie", "#science", "#univers", "#nasa", "#planetes", "#faits", "#cosmos", "#apprendre"]
+hashtags_rotating_count = 3
+disclaimer = "Images et voix générées par IA. Les données sont vérifiées à partir de sources publiques."
+description = """{teaser}
+
+{countdown}
+
+Sources :
+{sources}
+
+{music}
+
+{disclaimer}
+
+{hashtags}"""
+
+[youtube]
+privacy = "unlisted"                 # commence en non répertorié, passe à "public" quand le résultat te plaît
+category_id = "28"                   # 28 = Science et technologie, 20 = Jeux vidéo, 27 = Éducation
