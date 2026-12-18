@@ -65,6 +65,8 @@ api_key_env = "OPENROUTER_API_KEY"
 
 `temperature` (0.8) and `timeout` (120 s) are also available. `extra_body` is merged into every request.
 
+Choose only one provider configuration. Do not paste multiple [llm] sections into the same channel.toml file.
+
 ## `[voice]`
 
 `chain` is tried in order: `edge`, `elevenlabs`, `cloudflare`, `system`, `dummy`.
@@ -144,8 +146,7 @@ as warnings and saved in the video's `.json` as `subtitle_warnings`; they never 
 
 ## `[review]`
 
-Optional visual subtitle review after render: samples up to 12 frames evenly across the video and asks a vision
-model to verify that on-screen subtitles match the script and render without defects (such as clipping or glitches).
+Optional visual subtitle review after render: samples up to 12 frames at evenly spaced intervals throughout the video and asks a vision model to verify that on-screen subtitles match the script and render without defects (such as clipping or glitches).
 Results are stored in the video's `.json` metadata as `subtitle_review`. Problems are shown as warnings and never
 block or delete the video.
 
