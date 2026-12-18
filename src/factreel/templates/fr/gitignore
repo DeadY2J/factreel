@@ -1,0 +1,7 @@
+.env
+client_secret*.json
+token.json
+out/
+.factreel/
+*.mp3
+!music/credits.json
