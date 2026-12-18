@@ -1,0 +1,61 @@
+{
+  "_note": "Dans les vidéos, on ne peut dire que ce qui se trouve ici. Ajoute les sources pour toi et tes spectateurs. Les informations non confirmées commencent par 'RUMOR:'.",
+  "topics": [
+    {
+      "id": "distance_lune",
+      "angle": "à quelle distance se trouve vraiment la Lune",
+      "facts": [
+        "La distance moyenne entre la Terre et la Lune est d'environ 384 400 kilomètres.",
+        "La lumière de la Lune met environ 1,3 seconde à arriver sur Terre.",
+        "La Lune s'éloigne peu à peu de la Terre, d'environ 3,8 centimètres chaque année."
+      ],
+      "sources": ["https://science.nasa.gov/moon/facts/"],
+      "hashtags": ["#lune"]
+    },
+    {
+      "id": "lumiere_du_soleil",
+      "angle": "la lumière du Soleil que tu vois vient du passé",
+      "facts": [
+        "La lumière du Soleil met environ 8 minutes et 20 secondes à arriver sur Terre.",
+        "Si le Soleil disparaissait, nous ne le remarquerions qu'environ 8 minutes plus tard.",
+        "Le Soleil contient environ 99,8 pour cent de toute la masse du système solaire."
+      ],
+      "sources": ["https://science.nasa.gov/sun/facts/"],
+      "hashtags": ["#soleil"]
+    },
+    {
+      "id": "jour_venus",
+      "angle": "sur Vénus, un jour dure plus longtemps qu'une année",
+      "facts": [
+        "Vénus met environ 243 jours terrestres à faire un tour sur elle-même.",
+        "Vénus met environ 225 jours terrestres à faire le tour du Soleil.",
+        "Vénus tourne à l'envers par rapport à la plupart des planètes, si bien que là-bas, le Soleil se lève à l'ouest."
+      ],
+      "sources": ["https://science.nasa.gov/venus/venus-facts/"],
+      "hashtags": ["#venus"],
+      "weight": 2
+    },
+    {
+      "id": "olympus_mons",
+      "angle": "le plus grand volcan du système solaire",
+      "facts": [
+        "Olympus Mons, sur Mars, est le plus grand volcan du système solaire.",
+        "Il mesure environ 22 kilomètres de hauteur, soit environ deux fois et demie la hauteur de l'Everest.",
+        "Sa base fait environ 600 kilomètres de large."
+      ],
+      "sources": ["https://science.nasa.gov/mars/facts/"],
+      "hashtags": ["#mars"]
+    },
+    {
+      "id": "densite_saturne",
+      "angle": "Saturne flotterait sur l'eau",
+      "facts": [
+        "La densité moyenne de Saturne est inférieure à celle de l'eau.",
+        "Les anneaux de Saturne sont surtout formés de morceaux de glace d'eau et de roche.",
+        "Saturne est la deuxième plus grande planète du système solaire."
+      ],
+      "sources": ["https://science.nasa.gov/saturn/facts/"],
+      "hashtags": ["#saturne"]
+    }
+  ]
+}
