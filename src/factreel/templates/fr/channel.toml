@@ -2,7 +2,7 @@
 # Les chemins sont relatifs à ce fichier. Les secrets viennent des variables d'environnement (voir .env.example) ; ne mets jamais de clés ici.
 
 [channel]
-name = "Mon Canal Spatial"          # utilisé dans le script ("chaîne de courtes vidéos")
+name = "Ma Chaîne Spatiale"         # utilisé dans le script ("chaîne de courtes vidéos")
 language = "fr"                      # fr | es | en
 sign_off = "Suis-moi pour un fait spatial chaque jour."
 
