@@ -1,0 +1,7 @@
+# Un sujet par ligne : les vidéos les prennent dans l'ordre, en bouclant à la fin.
+# Ce sont les identifiants "id" de facts.json.
+distance_lune
+lumiere_du_soleil
+jour_venus
+olympus_mons
+densite_saturne
