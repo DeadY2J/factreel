@@ -34,16 +34,24 @@ def cmd_init(args: argparse.Namespace) -> int:
     copy(src, target)
     for sub in ("output", "archive", "music"):
         (target / sub).mkdir(exist_ok=True)
-    es = args.lang == "es"
-    print(("Canal creado en" if es else "Channel created in") + f" {target.resolve()}\n")
+    created = {"es": "Canal creado en", "fr": "Chaîne créée dans", "en": "Channel created in"}
+    print(created.get(args.lang, created["en"]) + f" {target.resolve()}\n")
     steps = [
-        ("Edita channel.toml y facts.json (tus temas y hechos verificados).", "Edit channel.toml and facts.json (your topics and verified facts)."),
-        ("Opcional: copia .env.example como .env y añade tus claves.", "Optional: copy .env.example to .env and add your API keys."),
-        (f"Comprueba todo:   factreel doctor -c {target}", f"Check everything: factreel doctor -c {target}"),
-        (f"Primer vídeo:     factreel make -c {target}", f"First video:      factreel make -c {target}"),
+        {"es": "Edita channel.toml y facts.json (tus temas y hechos verificados).",
+         "fr": "Modifie channel.toml et facts.json (tes sujets et faits vérifiés).",
+         "en": "Edit channel.toml and facts.json (your topics and verified facts)."},
+        {"es": "Opcional: copia .env.example como .env y añade tus claves.",
+         "fr": "Facultatif : copie .env.example en .env et ajoute tes clés API.",
+         "en": "Optional: copy .env.example to .env and add your API keys."},
+        {"es": f"Comprueba todo:   factreel doctor -c {target}",
+         "fr": f"Tout vérifier :   factreel doctor -c {target}",
+         "en": f"Check everything: factreel doctor -c {target}"},
+        {"es": f"Primer vídeo:     factreel make -c {target}",
+         "fr": f"Première vidéo :  factreel make -c {target}",
+         "en": f"First video:      factreel make -c {target}"},
     ]
-    for i, (s_es, s_en) in enumerate(steps, 1):
-        print(f"  {i}. {s_es if es else s_en}")
+    for i, step in enumerate(steps, 1):
+        print(f"  {i}. {step.get(args.lang, step['en'])}")
     return 0
 
 
@@ -179,7 +187,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("init", help="create a channel folder from a template")
     s.add_argument("directory")
-    s.add_argument("--lang", choices=["es", "en"], default="en")
+    s.add_argument("--lang", choices=["es", "en", "fr"], default="en")
     s.add_argument("--force", action="store_true")
     s.set_defaults(func=cmd_init)
 
